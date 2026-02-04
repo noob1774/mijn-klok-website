@@ -1,0 +1,152 @@
+<!DOCTYPE html> 
+<html lang="nl"> 
+    <head> 
+        <meta charset="UTF-8"> 
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+        <title>Live Datum & Klokken</title> 
+        
+        <style> 
+            body { 
+                font-family: Arial, sans-serif; 
+                background: #e8eef3; 
+                display: flex; 
+                flex-direction: column; 
+                justify-content: center; 
+                align-items: center; 
+                height: 100vh; 
+                margin: 0; 
+                
+                } 
+                
+                .container { 
+                    background: white; 
+                    padding: 30px; 
+                    border-radius: 12px; 
+                    box-shadow: 0 0 20px rgba(0,0,0,0.1); 
+                    text-align: center; 
+                    margin-bottom: 40px; 
+                    
+                } 
+                    #datum { 
+                        font-size: 1.4rem; 
+                        color: #0077cc; 
+                        margin-top: 10px; 
+                        
+                } 
+                        
+                        #tijd { 
+                            font-size: 2rem; 
+                            color: #222; 
+                            margin-top: 5px; 
+                            font-weight: bold; 
+                            
+                } 
+                
+                /* ANALOGE KLOK */ 
+                .clock { 
+                    width: 200px; 
+                    height: 200px; 
+                    border: 8px solid #333; 
+                    border-radius: 50%; 
+                    position: relative; 
+                    background: white; 
+                } 
+                    
+                    .hand { 
+                        position: absolute; 
+                        width: 50%; 
+                        height: 4px; 
+                        background: #333; 
+                        top: 50%; 
+                        transform-origin: 100%; 
+                        transform: rotate(90deg); 
+                        
+                } .hour { 
+                    height: 6px; 
+                    width: 35%; 
+                    background: #000; 
+                
+                } 
+                
+                .minute { 
+                    height: 4px; 
+                    width: 45%; 
+                    background: #0077cc; 
+                    
+                } 
+                
+                .second { 
+                    height: 2px; 
+                    width: 48%; 
+                    background: red; 
+                    
+                } 
+                
+                .center-dot { 
+                    width: 12px; 
+                    height: 12px; 
+                    background: #000; 
+                    border-radius: 50%; 
+                    position: absolute; 
+                    top: calc(50% - 6px); 
+                    left: calc(50% - 6px); 
+                    
+                } 
+                </style> 
+                </head> 
+                <body> 
+                    
+                    <div class="container"> 
+                        <h1>Datum en tijd nu:</h1> 
+                        <p id="datum"></p> 
+                        <p id="tijd"></p> 
+                        </div> 
+                        
+                        <div class="clock"> 
+                            <div class="hand hour" id="hour-hand"></div> 
+                            <div class="hand minute" id="minute-hand"></div> 
+                            <div class="hand second" id="second-hand"></div> 
+                            <div class="center-dot"></div> 
+                            </div> 
+                            
+                            <script> 
+                            function updateClock() { 
+                                const nu = new Date(); 
+                                
+                                // Datum 
+                                // const datumOpties = { 
+                                // weekday: 'long', 
+                                // year: 'numeric', 
+                                // month: 'long', 
+                                // day: 'numeric' 
+                                
+                                
+                            }; 
+                            document.getElementById("datum").textContent = 
+                            nu.toLocaleDateString('nl-NL', datumOpties);
+                            
+                            // Digitale tijd 
+                            document.getElementById("tijd").textContent = 
+                             nu.toLocaleTimeString('nl-NL'); 
+                             
+                            // Analoge klok 
+                             const seconden = nu.getSeconds(); 
+                             const minuten = nu.getMinutes(); 
+                             const uren = nu.getHours(); 
+                            
+                                const secDeg = seconden * 6; // 360/60 
+                                const minDeg = minuten * 6 + seconden * 0.1; 
+                                const uurDeg = (uren % 12) * 30 + minuten * 0.5; 
+                                
+                                document.getElementById("second-hand").style.transform = `rotate(${secDeg}deg)`; 
+                                document.getElementById("minute-hand").style.transform = `rotate(${minDeg}deg)`; 
+                                document.getElementById("hour-hand").style.transform = `rotate(${uurDeg}deg)`;
+                                 
+                            } 
+                            
+                            setInterval(updateClock, 1000); 
+                            updateClock(); 
+                            </script> 
+                            
+                        </body> 
+                                </html>
